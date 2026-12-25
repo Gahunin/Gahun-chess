@@ -13,6 +13,15 @@ npm run dev
 
 Откройте http://localhost:5173. API работает на http://localhost:4000.
 
+## Развёртывание на Railway
+
+Один сервис из корня репозитория: `npm run build` собирает клиент, `npm start` запускает Express, который отдаёт API, Socket.IO и собранный клиент с одного домена.
+
+- Volume, смонтированный в `/data`, и `DB_PATH=/data/gahun-chess.sqlite`.
+- `JWT_SECRET` (не короче 32 символов) и `ADMIN_PASSWORD` — случайные значения в переменных сервиса.
+- `CLIENT_ORIGIN` и `VITE_API_URL` нужны только если клиент размещён на другом домене.
+- Healthcheck: `/api/health`.
+
 ## Важно перед публикацией
 
 1. Установите `JWT_SECRET` в длинный случайный секрет.

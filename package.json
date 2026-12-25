@@ -1,6 +1,7 @@
 {
   "name": "gahun-chess",
   "private": true,
+  "engines": { "node": "22.x" },
   "workspaces": ["server", "client"],
   "scripts": {
     "dev": "concurrently \"npm run dev -w server\" \"npm run dev -w client\"",
