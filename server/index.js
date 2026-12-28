@@ -4,6 +4,7 @@ import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import Database from "better-sqlite3";
 import { createServer } from "node:http";
+import { fileURLToPath } from "node:url";
 import { Server } from "socket.io";
 
 const PORT = process.env.PORT || 4000;
@@ -18,11 +19,13 @@ CREATE TABLE IF NOT EXISTS games (id INTEGER PRIMARY KEY AUTOINCREMENT, white_id
 CREATE TABLE IF NOT EXISTS friendships (user_id INTEGER NOT NULL, friend_id INTEGER NOT NULL, status TEXT DEFAULT 'pending', UNIQUE(user_id, friend_id));
 `);
 const app = express();
-const origin = process.env.CLIENT_ORIGIN || "http://localhost:5173";
+// Comma-separated list of extra origins allowed to call the API (not needed when this server also serves the client).
+const origin = (process.env.CLIENT_ORIGIN || "http://localhost:5173").split(",").map(o => o.trim().replace(/\/$/, ""));
 app.use(cors({ origin }));
 app.use(express.json({ limit: "2mb" }));
 const http = createServer(app);
 const io = new Server(http, { cors: { origin } });
+app.use(express.static(fileURLToPath(new URL("../client/dist", import.meta.url))));
 const online = new Map();
 function tokenFor(user) { return jwt.sign({ id: user.id, username: user.username }, JWT_SECRET, { expiresIn: "14d" }); }
 function auth(req,res,next) { try { const raw=(req.headers.authorization||"").replace(/^Bearer /,""); req.user=jwt.verify(raw,JWT_SECRET); const user=db.prepare("SELECT id,username,display_name,avatar,bio,banned FROM users WHERE id=?").get(req.user.id); if(!user||user.banned)return res.status(403).json({error:"Аккаунт недоступен."}); req.profile=user; next(); } catch { res.status(401).json({error:"Войдите в аккаунт."}); } }

@@ -3,7 +3,7 @@ import{createRoot}from"react-dom/client";
 import{Chess}from"chess.js";
 import{io}from"socket.io-client";
 import"./style.css";
-const API=import.meta.env.VITE_API_URL||"http://localhost:4000";
+const API=import.meta.env.VITE_API_URL||(import.meta.env.DEV?"http://localhost:4000":"");
 const bots=[300,500,800,1200,1500],modes=["1+0","2+1","3+0","3+2","5+0","10+0","15+10","30+0"];
 function App(){
  const[token,setToken]=useState(localStorage.getItem("gc_token")||""),[user,setUser]=useState(null),[mode,setMode]=useState("register"),[nick,setNick]=useState(""),[pass,setPass]=useState(""),[notice,setNotice]=useState(""),[tab,setTab]=useState("Играть"),[players,setPlayers]=useState([]),[friends,setFriends]=useState([]),[games,setGames]=useState([]),[theme,setTheme]=useState(0),[time,setTime]=useState("5+0"),[bot,setBot]=useState(800),[game,setGame]=useState(new Chess()),[selected,setSelected]=useState(null),[chat,setChat]=useState([]),[msg,setMsg]=useState(""),[socket,setSocket]=useState(null),[gameId,setGameId]=useState(null),[avatar,setAvatar]=useState(""),[display,setDisplay]=useState(""),[bio,setBio]=useState(""),[admin,setAdmin]=useState(""),[adminPass,setAdminPass]=useState(""),[search,setSearch]=useState("");
